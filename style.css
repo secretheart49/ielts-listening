@@ -104,4 +104,4 @@ dialog fieldset{border:0;padding:0;margin:14px 0}dialog legend{font-weight:700;p
 /* the name, and the teacher */
 .gate{padding-top:36px;padding-bottom:60px}.gate form{max-width:620px}.gate h2{font-size:26px;line-height:1.2;margin:0 0 12px}.gate p{font-size:18px}
 .gate input{width:100%;max-width:340px;font-size:20px;padding:10px 14px;border:2px solid #111;border-radius:6px;margin-bottom:32px;background:#fff}.gate .acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
-.who{margin-top:28px;font-size:17px}.who button{background:none;border:0;padding:0 4px;min-height:44px;text-decoration:underline;text-underline-offset:3px}
+.who{margin-top:28px;font-size:17px}

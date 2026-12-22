@@ -10,5 +10,4 @@ const soon=()=>{clearTimeout(timer);timer=setTimeout(beat,900)};
 let odd=0;setInterval(()=>{odd^=1;if(odd||now()?.test)beat()},15000);addEventListener('online',soon);document.addEventListener('visibilitychange',()=>{if(!document.hidden)soon()});
 return{get name(){return name},watch(f){now=f},soon,
  yes(n){name=n;put('me',n);soon()},
- done(r){if(!name)return;put('out',[...get('out',[]),{...r,name,id:Array.from(crypto.getRandomValues(new Uint8Array(12)),x=>x.toString(16).padStart(2,'0')).join(''),wrong:JSON.stringify(r.wrong)}].slice(-60));flush()},
- async stop(){const was=name;name='';try{const{f,db,uid}=await open(),q=await f.getDocs(f.query(f.collection(db,'results'),f.where('uid','==',uid)));await Promise.all([...q.docs.map(d=>f.deleteDoc(d.ref)),f.deleteDoc(f.doc(db,'people',uid))])}catch(e){name=was;throw e}put('me');put('out')}}})();
+ done(r){if(!name)return;put('out',[...get('out',[]),{...r,name,id:Array.from(crypto.getRandomValues(new Uint8Array(12)),x=>x.toString(16).padStart(2,'0')).join(''),wrong:JSON.stringify(r.wrong)}].slice(-60));flush()}}})();
