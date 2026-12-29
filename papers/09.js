@@ -1,7 +1,7 @@
 S.push({
 no:9, part:2, first:11, kind:"Sentence completion and short answers", icon:"sentence", topic:"A boat trip to an island",
 narr:"nar", cast:{W:["bf_emma","Tour guide"]}, rate:1,
-how:["Read the question word: What time? Where? What? It tells you the kind of answer.","Short answers don't need full sentences. Write only the words you need.","NO MORE THAN TWO WORDS AND/OR A NUMBER means: one or two words, or a number, or both.","Leave out small words like “the” when you can."],
+how:["Read the question word: What time? Where? What? It tells you the kind of answer.","Short answers don't need full sentences. Write only the words you need.","NO MORE THAN TWO WORDS AND/OR A NUMBER means: write one word, or two words, or one number.","Leave out small words like “the” when you can."],
 groups:[{type:"sentences",range:"11–15",say:"Complete the sentences.",limit:"NO MORE THAN TWO WORDS AND/OR A NUMBER",
  items:["Today the boat leaves from Gate {11}.","The trip to the island takes {12} minutes.","On the island, people travel on foot or by {13}.","The island is famous for its {14}.","Visitors are asked not to {15} the seals."]},
 {type:"short",range:"16–20",say:"Answer the questions.",limit:"NO MORE THAN TWO WORDS AND/OR A NUMBER",

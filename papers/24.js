@@ -1,7 +1,7 @@
 S.push({
 no:24, part:2, first:11, kind:"Library plan", icon:"plan", topic:"Joining a library",
 narr:"nar", cast:{W:["bf_emma","Librarian"]}, rate:1,
-how:["Find the entrance. It is at the bottom, near the left corner. You look up the plan.", "Read the names on the plan: help desk, stairs, computers. She uses all three.", "“At the back” means the top of this plan, a long way from the entrance.", "Then you complete notes. Check the limit: one word, or one number, or both together."],
+how:["Find the entrance. It is at the bottom, near the left corner. You look up the plan.", "Read the names on the plan: help desk, stairs, computers. She uses all three.", "“At the back” means the top of this plan, a long way from the entrance.", "Then you complete notes. Check the limit: write one word, or write one number."],
 groups:[{type:"map",pic:"library",range:"11–16",say:"Label the plan. Choose the correct letter, A–H, for each label.",title:"Library",letters:"ABCDEFGH",
  items:[[11,"new books"],[12,"newspapers"],[13,"printers"],[14,"local history"],[15,"children’s library"],[16,"study room"]],
  routes:{11:"M175 650V324H146",12:"M175 650V532H436V494",13:"M175 650V360H560V112H462",14:"M175 650V130H160",15:"M175 650V360H600V102H760",16:"M175 650V534H664V522H760"}},

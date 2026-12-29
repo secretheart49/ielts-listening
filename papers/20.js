@@ -1,7 +1,7 @@
 S.push({
 no:20, part:2, first:11, kind:"Wildlife park map", icon:"map", topic:"A visit to a wildlife park",
 narr:"nar", cast:{M:["bm_george","Park ranger"]}, rate:1,
-how:["This path is a circle. Find the entrance at the bottom, then see where the path divides.","Clockwise means the way the hands of a clock move. From the bottom you go left, then up.","Some places are inside the circle, near the lake. Others are outside. Listen for which one.","Then you complete notes. Check the limit: one word, or one number, or both together."],
+how:["This path is a circle. Find the entrance at the bottom, then see where the path divides.","Clockwise means the way the hands of a clock move. From the bottom you go left, then up.","Some places are inside the circle, near the lake. Others are outside. Listen for which one.","Then you complete notes. Check the limit: write one word, or write one number."],
 groups:[{type:"map",pic:"zoo",range:"11–16",say:"Label the map. Choose the correct letter, A–I, for each label.",title:"Longmoor Wildlife Park",letters:"ABCDEFGHI",
  items:[[11,"gift shop"],[12,"reptile house"],[13,"bird show"],[14,"giraffes"],[15,"restaurant"],[16,"children’s farm"]],
  routes:{11:"M450 752V690H410",12:"M450 752V612C250 612 150 500 150 380H178",13:"M450 752V612C250 612 150 500 150 380C150 250 260 152 424 152V122",14:"M450 752V612C250 612 150 500 150 380C150 250 260 152 450 152C560 152 650 186 706 242H746",15:"M450 752V612C250 612 150 500 150 380C150 250 260 152 450 152C640 152 750 250 750 390H718",16:"M450 752V612C560 612 640 574 676 540L700 576"}},
