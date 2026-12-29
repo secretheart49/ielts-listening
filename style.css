@@ -105,3 +105,8 @@ dialog fieldset{border:0;padding:0;margin:14px 0}dialog legend{font-weight:700;p
 .gate{padding-top:36px;padding-bottom:60px}.gate form{max-width:620px}.gate h2{font-size:26px;line-height:1.2;margin:0 0 12px}.gate p{font-size:18px}
 .gate input{width:100%;max-width:340px;font-size:20px;padding:10px 14px;border:2px solid #111;border-radius:6px;margin-bottom:32px;background:#fff}.gate .acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
 .who{margin-top:28px;font-size:17px}
+
+/* map cards on the home page */
+.maps{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:28px;row-gap:28px;padding:20px 0 52px}.maps a{grid-template-columns:minmax(0,1fr) auto;gap:10px 14px;padding:0;border-bottom:0;align-items:start;align-content:start}
+.maps .pic{grid-column:1/-1;border:1px solid var(--line);background:#fff;border-radius:6px;overflow:hidden;aspect-ratio:900/800;display:block}.maps .pic svg{display:block;width:100%;height:100%}.maps a:hover .pic{border-color:#111}
+@media(max-width:800px){.maps{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px;row-gap:22px}.maps a{grid-template-columns:minmax(0,1fr)}.maps b{font-size:16px}.maps .sc{justify-self:start}}
