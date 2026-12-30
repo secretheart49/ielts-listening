@@ -2,7 +2,7 @@
 /* ---------- more maps ---------- */
 const sand=`<defs><pattern id="pSand" width="16" height="14" patternUnits="userSpaceOnUse"><path d="M3 4h.1M11 10h.1" stroke="#999" stroke-width="1.8" stroke-linecap="round"/></pattern></defs>`;
 const turn=(x,y,a,s)=>`<g transform="rotate(${a} ${x} ${y})">${s}</g>`,side=(x,y,t,s=18)=>turn(x,y,-90,words(x,y+6,t,s));
-const box=(x,y,w,h,t,s=18)=>shape(`M${x-w/2} ${y-h/2}h${w}v${h}h${-w}z`)+[].concat(t).map((l,i,a)=>words(x,y+6+(i-(a.length-1)/2)*20,l,s)).join('');
+const box=(x,y,w,h,t,s=18)=>(/car park|desk|reception|stage|orchard/.test(t)?shape(`M${x-w/2} ${y-h/2}h${w}v${h}h${-w}z`):house(x,y,w,h,String(t).length))+[].concat(t).map((l,i,a)=>words(x,y+6+(i-(a.length-1)/2)*20,l,s)).join('');
 const campMap=route=>mapSvg(900,840,'Map of a campsite. The main gate is in the north. A drive goes south to a lane, which runs from west to east and crosses a stream. A path goes south from the lane to the beach and the sea.',sand+`
 <path d="M-5 664C150 640 330 668 500 650C650 634 790 662 905 644V760H-5z" fill="#fbfbfb"/><path d="M-5 664C150 640 330 668 500 650C650 634 790 662 905 644V760H-5z" fill="url(#pSand)" stroke="#999"/>
 ${river(['M650 40C632 130 662 220 646 300C632 370 656 430 642 510C630 580 656 640 648 760'],20)}
@@ -11,21 +11,20 @@ ${area('M40 446C90 424 170 432 206 456C222 510 214 580 196 616C140 634 70 630 44
 ${area('M372 446H584V612H372z','pGrass')}${line('M410 500l16-28 16 28zM500 494l16-28 16 28zM430 590l16-28 16 28zM534 584l16-28 16 28z',1.4)}${tag(478,540,'tents',60)}
 ${area('M690 118H796V296H690z','pGrass')}${[[699,136],[747,136],[699,264],[747,264]].map(([x,y])=>`<rect x="${x}" y="${y}" width="40" height="20" rx="4" fill="#fff" stroke="#222"/>`).join('')}${tag(743,216,'caravans',88)}
 <ellipse cx="258" cy="312" rx="78" ry="34" fill="#d6d6d6" stroke="#777" stroke-width="1.7"/>${words(258,318,'pond',19)}
-${road(['M-6 52H906','M450 52V384','M20 384H806'])}<path d="M-6 52H906M450 52V384M24 384H803" stroke="#fff" stroke-width="30" fill="none"/>${turn(646,384,90,bridge(646,384,34,40))}
+${road(['M-6 52H906','M450 52V384','M20 384H806'])}${turn(646,384,90,bridge(646,384,34,40))}
 ${path(['M300 402V680'],20)}<path d="M300 390V410" stroke="#fff" stroke-width="20"/>${words(190,58,'Coast Road',19)}${words(180,390,'lane',18)}${side(450,250,'drive')}${tag(613,232,'stream',60,17)}
 ${line('M430 78v26M470 78v26',5)}${words(532,98,'main gate',19,'font-weight="700"')}
 ${box(364,144,122,44,'reception')}${box(150,170,150,84,'car park')}${box(74,334,112,44,'farmhouse')}
 ${spot(514,144,'D',84,44)+spot(395,342,'G',56,44)+spot(505,342,'B',56,44)+spot(712,338,'H',68,46)+spot(712,432,'C',68,46)+spot(838,384,'A',62,56)+spot(253,530,'F',56,48)+spot(244,692,'E',66,42)+spot(358,692,'I',66,42)}
 ${panel(30,774,330,46)}${words(54,803,'Key',18,'font-weight="700" text-anchor="start"')}${line('M112 784l5 5v16l-5 5M136 784l-5 5v16l5 5',2)}${words(146,803,'bridge',18,'text-anchor="start"')}${path(['M218 797H258'],14)}${words(270,803,'path',18,'text-anchor="start"')}
 ${compass(838,780)}`,route);
-const street=(l,w=30)=>road(l,w)+l.map(d=>`<path d="${d}" stroke="#fff" stroke-width="${w}" stroke-linejoin="round" fill="none"/>`).join('');
 const gate=(x,y,a=0)=>turn(x,y,a,line(`M${x-20} ${y-13}v26M${x+20} ${y-13}v26`,5)),arrow=(x,y,a=0)=>turn(x,y,a,line(`M${x} ${y+18}v-34M${x-7} ${y-8}l7-9 7 9`,2.4));
 const lake=(x,y,a,b,t='')=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="#d6d6d6" stroke="#777" stroke-width="1.7"/>${t?words(x,y+6,t,19):''}`;
-const door=(x,y,a)=>`<g transform="translate(${x} ${y}) rotate(${a})"><path d="M0 0H36" stroke="#fff" stroke-width="6"/><circle r="3.6" fill="#222"/><circle cx="36" r="3.6" fill="#222"/>${line('M0 0L31 -15',2)}</g>`;
+const door=(x,y,a)=>`<g transform="translate(${x} ${y}) rotate(${a})"><path d="M1 0H35" stroke="#fff" stroke-width="6"/>${line('M0 0V-30',2.4)}${line('M0 -30C18 -29 34 -17 36 0',1.4)}</g>`;
 const L=(x,y,l)=>words(x,y+9,l,26,'font-weight="700"'),steps=(x,y,w,h,n=6)=>line(Array.from({length:n},(_,i)=>`M${x+i*w/(n-1)} ${y}v${h}`).join(''),1.4);
 const keyBox=(x,y,w,s)=>panel(x,y,w,46)+words(x+22,y+29,'Key',18,'font-weight="700" text-anchor="start"')+s;
-const keyDoor=(x,y)=>keyBox(x,y,196,door(x+82,y+28,0)+words(x+132,y+29,'door',18,'text-anchor="start"'));
-const tent=(x,y,l,w=74,h=52)=>shape(`M${x-w/2} ${y+h/2}v${-h*.55}L${x} ${y-h/2-8}L${x+w/2} ${y-h*.05}v${h*.55}z`)+`<text x="${x}" y="${y+18}" font-size="24" font-weight="700">${l}</text>`;
+const keyDoor=(x,y)=>keyBox(x,y,196,turn8(x+86,y+35)+words(x+132,y+29,'door',18,'text-anchor="start"'));
+const tent=(x,y,l,w=74,h=52)=>shape(`M${x-w/2} ${y+h/2}v${-h*.55}L${x} ${y-h/2-8}L${x+w/2} ${y-h*.05}v${h*.55}z`,HOUSE)+ring(x,y+4,l,15);
 
 const campusMap=route=>mapSvg(900,780,'Map of a university campus. The main entrance is in the west. The Avenue runs from west to east through a square in the centre. One road goes north from the square and one road goes south.',`
 ${area('M640 60H868V256H640z','pGrass')}${line('M664 82H844V234H664zM754 82V234',1.3)}<circle cx="754" cy="158" r="24" fill="none" stroke="#222"/>${tag(754,272,'sports field',112)}
@@ -68,7 +67,7 @@ ${compass(832,750)}`,route);
 const sportsPic=route=>mapSvg(980,760,'Plan of a sports centre. The main entrance is in the east. A corridor goes west from the entrance hall. The swimming pool is on the north side and the sports hall is on the south side.',`
 ${line('M860 330V60H40V640H860V390',3)}${line('M680 60V326M680 394V640M680 250H860M680 460H860M500 60V320H680M500 320H150M260 60V320M150 320V390H680M40 320H150M40 390H150M500 390V640M300 390V640M40 520H300',1.8)}
 ${door(760,250,0)+door(740,460,0)+door(600,320,0)+door(420,320,0)+door(180,320,0)+door(150,338,90)+door(590,390,0)+door(400,390,0)+door(210,390,0)+door(120,520,0)+door(260,264,90)}
-${line('M848 330h24M848 390h24',4)}${shape('M712 268h104v32H712z')}${words(764,291,'reception',18)}${words(410,361,'corridor',18)}${words(770,424,'entrance hall',17)}
+${line('M848 330h24M848 390h24',4)}${shape('M712 268h104v32H712z')}${words(764,291,'reception',18)}${words(322,361,'corridor',18)}${words(770,424,'entrance hall',17)}
 <rect x="286" y="96" width="188" height="150" rx="6" fill="#d6d6d6" stroke="#777"/>${line('M286 134h188M286 172h188M286 210h188',1,'stroke-dasharray="8 6"')}${tag(380,278,'swimming pool',130)}${words(400,524,'sports hall',19)}
 ${L(150,180,'A')+L(210,460,'B')+L(590,180,'C')+L(92,364,'D')+L(770,150,'E')+L(590,524,'F')+L(170,590,'G')+L(770,556,'H')}
 ${arrow(900,360,-90)}${words(926,306,'main',19,'font-weight="700"')+words(926,328,'entrance',19,'font-weight="700"')}${keyDoor(40,690)}${compass(450,702)}`,route);
@@ -97,7 +96,7 @@ ${river(['M-10 776C140 746 300 800 470 772C620 748 760 792 910 764'],34)}${words
 ${street(['M862 -6V740','M862 170H130V622H620'],30)}${side(862,430,'Main Road')}${words(690,176,'farm track',18)}
 ${area('M250 40H440V134H250z','pWood')}${tag(345,94,'orchard',76)}${lake(420,410,110,62,'pond')}${box(720,96,160,72,'car park')}${box(690,380,130,80,'farmhouse')}${area('M540 480H800V572H540z','pGrass')}${tag(670,532,'field',52)}
 ${spot(560,98,'B',84,60)+spot(560,240,'E',84,60)+spot(345,240,'D',84,60)+spot(66,170,'A',62,66)+spot(66,410,'G',62,66)+spot(206,410,'C',80,66)+spot(330,556,'H',84,60)+spot(330,690,'I',84,60)+spot(674,622,'F',98,84)}
-${compass(62,720)}`,route);
+${compass(62,696)}`,route);
 
 const stationPic=route=>mapSvg(900,760,'Plan of a railway station. The main entrance is in the south. The platforms are in the north. The bank is on the west side and the café is on the east side. The escalators are in the middle.',`
 ${line('M400 640H40V40M500 640H860V624M860 560V40',3)}${Array.from({length:6},(_,i)=>{const x=72+i*132;return`<rect x="${x}" y="40" width="96" height="186" fill="#f1f1f1" stroke="#999"/>${line(`M${x+108} 40v186M${x+118} 40v186`,1.3)}<path d="M${x+113} 44v182" stroke="#777" stroke-width="16" stroke-dasharray="2 8"/>${words(x+48,206,i+1,20,'font-weight="700"')}`}).join('')}${tag(450,96,'platforms',96,20)}
@@ -116,5 +115,6 @@ ${shape('M34 34H866V700C700 716 520 690 380 706C250 716 130 692 34 706z','#fff',
 <path d="M104 418c-34 4-52-22-38-46c-8-28 20-48 42-38c20-18 52-6 52 20c22 14 14 52-14 54c-8 12-30 16-42 10z" fill="#f1f1f1" stroke="#222" stroke-width="1.6"/>${line('M104 418v36M118 414v40',2)}${words(110,366,'oak',18)+words(110,386,'tree',18)}
 ${tent(110,110,'A')+tent(450,196,'B')+tent(786,630,'C')+tent(110,630,'D')+tent(450,574,'E')+tent(700,386,'F')+tent(218,386,'G',66)+tent(760,190,'H')+tent(300,110,'I')}
 ${box(560,86,130,52,'music stage',17)}${compass(838,796)}`,route);
+globalThis.mapTools={sand,turn,side,box,street,gate,arrow,lake,door,tent,L,steps,keyBox,keyDoor,shelf};
 Object.assign(maps,{camp:campMap,campus:campusMap,zoo:zooMap,museum:museumPic,harbour:harbourMap,sports:sportsPic,library:libraryPic,castle:castleMap,farm:farmMap,station:stationPic,show:showMap});
 }
