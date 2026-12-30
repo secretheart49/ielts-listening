@@ -25,6 +25,8 @@ const secOf=no=>SEC.find(x=>x.key===here&&x.list.some(s=>s.no===no))||SEC.find(x
 const picOf=s=>{const g=s.groups.find(g=>maps[g.pic]||['plan','diagram','pics'].includes(g.type));const f=g?.type==='pics'&&'set'+s.no;return g&&maps[maps[f]?f:g.pic||{plan:'plan',diagram:'filter',pics:'nature'}[g.type]]?.()};
 const card=(s,sc,pic)=>`<li><a href="#paper-${s.no}">${pic&&picOf(s)?`<span class="pic" aria-hidden="true">${picOf(s)}</span>`:icon(s.icon)}<span><b style="color:#111">${s.no}. ${esc(s.topic)}</b>${esc(s.kind)}. Part ${s.part}</span>${sc[s.no]!=null?`<span class="sc">${sc[s.no]}/10</span>`:'<span>10 questions</span>'}</a></li>`;
 /* the audio of a full test: the welcome, then each part and its time to check */
+/* papers with a second recording: a new sound file name and a new place for saved answers */
+const AGAIN=[15,29,30,31,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63],v2=no=>AGAIN.includes(no)?'b':'',dk=no=>'draft'+no+v2(no),fk=k=>'fdraft'+k+(FULL[k-1].some(v2)?'b':'');
 const seq=k=>['e0',...FULL[k-1].flatMap((no,i)=>[no,'e'+(i+1)])],cut=no=>TIMES[no].lines[paper(no).script.length-1][0]-.3,long=x=>typeof x==='string'?TIMES[x]:cut(x),back=()=>st.full?'#test-'+st.full:'#paper-'+st.no;
 const count=(no,A)=>nums(paper(no)).filter(n=>A[n]).length,score=(no,A)=>nums(paper(no)).filter(n=>isRight(paper(no),n,A)).length;
 
@@ -106,11 +108,11 @@ function home(){here='';st={view:'home'};document.title='IELTS Listening practic
 function section(x){here=x.key;st={view:'home',sec:x.key};document.title=x.name+' - IELTS Listening practice';const sc=store.get('scores',{}),pic=x.list.every(picOf)&&(x.key==='maps'||x.key==='pictures');
  app.innerHTML=`<header class="top"><div class="wrap"><a href="#" data-home>All sections</a><h1>${x.name}</h1><p>${x.line}</p></div></header><main class="wrap"><ul class="list ${pic?'maps':''}">${x.list.map(s=>card(s,sc,pic)).join('')}</ul></main>`}
 const upLink=s=>{const x=secOf(s.no);return`<a href="#type-${x.key}">${x.name}</a>`};
-function before(s){st={view:'before',no:s.no};document.title=s.kind+' - IELTS Listening practice';const d=store.get('draft'+s.no);
+function before(s){st={view:'before',no:s.no};document.title=s.kind+' - IELTS Listening practice';const d=store.get(dk(s.no));
  app.innerHTML=`<header class="top"><div class="wrap">${upLink(s)}<h1>${esc(s.kind)}</h1><p>${esc(s.topic)}. Part ${s.part}, questions ${s.first}–${s.first+9}, about ${Math.round(TIMES[s.no].len/60)} minutes.</p></div></header>
  <main class="wrap two"><section><h2>Your teacher says: do it like this</h2><ol>${s.how.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></section>
  <section><h2>How do you want to do it?</h2><button class="mode" data-mode="exam"><b>Exam mode</b>Like the real test. The audio plays one time, then you get 2 minutes to check.</button><button class="mode" data-mode="practice"><b>Practice mode</b>Stop the audio, go back, or slow it down. Best for your first try.</button>${d?`<button class="back" data-last>See my last answers again</button>`:''}</section></main>`}
-function beforeFull(k){st={view:'before',full:k};document.title='Full test '+k+' - IELTS Listening practice';const p=FULL[k-1],d=store.get('fdraft'+k),L=seq(k).reduce((a,x)=>a+long(x),0);
+function beforeFull(k){st={view:'before',full:k};document.title='Full test '+k+' - IELTS Listening practice';const p=FULL[k-1],d=store.get(fk(k)),L=seq(k).reduce((a,x)=>a+long(x),0);
  app.innerHTML=`<header class="top"><div class="wrap"><a href="#" data-home>All sections</a><h1>Full test ${k}</h1><p>4 parts, 40 questions, about ${Math.round(L/60)} minutes.</p></div></header>
  <main class="wrap two"><section><h2>Your teacher says: do it like this</h2><ol>${['Sit in a quiet room and use headphones.','Do all four parts without a break. It gets harder from Part 1 to Part 4.','After each part you get a short time to check. Then the next part starts.','If you miss an answer, let it go. Look at the next question.','At the very end you get 2 minutes for all your answers. Fill every empty box.'].map(x=>`<li>${x}</li>`).join('')}</ol></section>
  <section><h2>Ready?</h2><button class="mode" data-full="${k}"><b>Start the full test</b>The audio plays one time, from Part 1 to Part 4. You get one score out of 40.</button>${d?'<button class="back" data-flast>See my last answers again</button>':''}</section></main>`}
@@ -119,7 +121,7 @@ function navHtml(){const q=s=>nums(s).map(n=>`<button class="q" data-q="${n}" ar
 function showPart(no){const s=paper(no);st.no=no;st.cur=s.first;pop.hidden=true;$('#phead').innerHTML=`<b>Part ${s.part}</b>Listen and answer questions ${s.first}–${s.first+9}.`;$('#paper').innerHTML=s.groups.map(g=>drawGroup(s,g,st.ans)).join('');$('#paper').scrollTop=0;$('.nav').innerHTML=navHtml();mark();clock()}
 /* full test: the next piece of audio */
 async function nextPart(){const q=seq(st.full),me=st;if(st.play>=q.length-1)return finish();const was=st.play?FULL[st.full-1][Math.ceil(st.play/2)-1]:0,x=q[++st.play];st.phase='gap';audio.pause();if(typeof x==='number'&&was&&st.no===was)showPart(x);st.at=0;const u=await load(x);if(st!==me)return;audio.src=u;st.phase='on';try{await audio.play()}catch{st.phase='gap'}}
-async function load(no,cb){if(blobs[no])return blobs[no];const u='audio/'+(typeof no==='string'?'end'+no.slice(1):String(no).padStart(2,'0'))+'.mp3';try{const r=await fetch(u);if(!r.ok)throw 0;const tot=+r.headers.get('content-length')||0,rd=r.body.getReader(),ch=[];let n=0;for(;;){const{done,value}=await rd.read();if(done)break;ch.push(value);n+=value.length;cb&&cb(n,tot)}return blobs[no]=URL.createObjectURL(new Blob(ch,{type:'audio/mpeg'}))}catch{return u}}
+async function load(no,cb){if(blobs[no])return blobs[no];const u='audio/'+(typeof no==='string'?'end'+no.slice(1):String(no).padStart(2,'0')+v2(no))+'.mp3';try{const r=await fetch(u);if(!r.ok)throw 0;const tot=+r.headers.get('content-length')||0,rd=r.body.getReader(),ch=[];let n=0;for(;;){const{done,value}=await rd.read();if(done)break;ch.push(value);n+=value.length;cb&&cb(n,tot)}return blobs[no]=URL.createObjectURL(new Blob(ch,{type:'audio/mpeg'}))}catch{return u}}
 const mmss=t=>{t=Math.max(0,Math.round(t));return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')};
 async function test(s,mode,ans={},at=0,full=0,play=0){quit();st={view:'test',no:s.no,mode,ans,at,full,play,cur:s.first,phase:'ready',notes:st.notes&&(full?st.full===full:st.no===s.no)?st.notes:''};const me=st,snd=full?seq(full)[play]:s.no;
  app.innerHTML=`<div class="exam"><header class="bar"><strong>Listening</strong><span class="t" id="time" role="timer"></span><span class="status" id="stat">Audio is ready</span><span class="grow"></span><label>Volume <input type="range" id="vol" min="0" max="1" step=".05" value="${set.vol}"></label><button data-a="notes">Notes</button><button data-a="settings">Settings</button><button data-a="help">Help</button><button data-a="leave">Leave</button></header>
@@ -141,14 +143,14 @@ function clock(){if(st.view!=='test')return;const Q=st.full&&seq(st.full),x=Q&&Q
 audio.addEventListener('ended',()=>{if(st.view==='test'){if(st.full)return void nextPart();if(st.mode==='exam'){st.phase='check';st.end=Date.now()+120000}clock()}});
 audio.addEventListener('timeupdate',()=>{if(stopAt!=null&&audio.currentTime>=stopAt){audio.pause();hearOff()}});
 function look(){const e=$('.exam');if(!e)return;e.className='exam '+['','x1','x2'][set.size]+' '+(set.color==='std'?'':set.color)}
-function mark(){$$('.nav .q').forEach(b=>{const n=+b.dataset.q;b.classList.toggle('done',!!st.ans[n]);b.classList.toggle('cur',n===st.cur)});$$('#paper legend i').forEach(i=>i.classList.toggle('cur-q',+i.dataset.n===st.cur));store.set(st.full?'fdraft'+st.full:'draft'+st.no,st.ans)}
+function mark(){$$('.nav .q').forEach(b=>{const n=+b.dataset.q;b.classList.toggle('done',!!st.ans[n]);b.classList.toggle('cur',n===st.cur)});$$('#paper legend i').forEach(i=>i.classList.toggle('cur-q',+i.dataset.n===st.cur));store.set(st.full?fk(st.full):dk(st.no),st.ans)}
 function jump(n,focus=true){if(st.full&&n>0&&n<41){const no=FULL[st.full-1][Math.ceil(n/10)-1];if(no!==st.no)showPart(no)}const s=paper(st.no);st.cur=Math.max(s.first,Math.min(s.first+9,n));const e=$('#q'+st.cur)||$('#q'+(st.cur-1));if(e){e.scrollIntoView({block:'center'});if(focus&&e.matches('input,button'))e.focus({preventScroll:true})}mark()}
 /* what the teacher sees */
 const papersOf=()=>st.full?FULL[st.full-1].map(paper):[paper(st.no)],nameOf=()=>st.full?'Full test '+st.full:`${st.no}. ${paper(st.no).kind}`;
 Share.watch(()=>{if(st.view==='gate')return null;const A=st.ans||{},t=st.view==='test',P=t?papersOf():[];
  return{test:t,what:st.view==='home'?'':nameOf(),step:t?(st.phase==='ready'?'ready':st.mode):st.view==='before'?'before':st.view==='home'?'home':'notes',done:P.reduce((x,p)=>x+count(p.no,A),0),right:P.reduce((x,p)=>x+score(p.no,A),0),of:P.length*10}});
 function report(){const P=papersOf(),A=st.ans;Share.done({what:nameOf(),mode:st.mode,score:P.reduce((x,p)=>x+score(p.no,A),0),of:P.length*10,wrong:P.flatMap(s=>nums(s).filter(n=>!isRight(s,n,A)).map(n=>({n,y:String(label(s,n,yours(s,n,A))).slice(0,80),a:label(s,n,s.ans[n].a[0])})))})}
-function finish(){report();if(st.full){const k=st.full,A=st.ans,all=store.get('scores',{});all['t'+k]=FULL[k-1].reduce((x,no)=>x+score(no,A),0);store.set('scores',all);store.set('fdraft'+k,A);return fullResult(k,A)}const s=paper(st.no),a=st.ans,sc=nums(s).filter(n=>isRight(s,n,a)).length,all=store.get('scores',{});all[s.no]=sc;store.set('scores',all);store.set('draft'+s.no,a);result(s,a)}
+function finish(){report();if(st.full){const k=st.full,A=st.ans,all=store.get('scores',{});all['t'+k]=FULL[k-1].reduce((x,no)=>x+score(no,A),0);store.set('scores',all);store.set(fk(k),A);return fullResult(k,A)}const s=paper(st.no),a=st.ans,sc=nums(s).filter(n=>isRight(s,n,a)).length,all=store.get('scores',{});all[s.no]=sc;store.set('scores',all);store.set(dk(s.no),a);result(s,a)}
 function fullResult(k,A){quit();st={view:'fres',full:k,ans:A};const p=FULL[k-1],sc=p.reduce((x,no)=>x+score(no,A),0),low=p.map(no=>[score(no,A),no]).sort((a,b)=>a[0]-b[0])[0];
  const msg=sc>=35?'Excellent! You are ready for a hard test.':sc>=30?'Very good work.':sc>=23?'Good work. A few more marks and you are very strong.':sc>=16?'Good start. You can hear the main ideas.':'This was hard, and that is OK. Do one part at a time, then come back.';
  app.innerHTML=`<header class="top"><div class="wrap"><a href="#" data-home>All sections</a><div class="res"><div class="big">${sc}<small>/40</small></div><div><h1>${msg}</h1><p>Full test ${k}</p><div class="acts"><button class="btn" data-again>Try again</button></div></div></div></div></header>
@@ -193,9 +195,9 @@ app.addEventListener('click',e=>{const t=e.target,c=q=>t.closest(q);let b;
  if(b=c('[data-home]')){e.preventDefault();return go('')}
  if(b=c('[data-fpart]')){e.preventDefault();return result(paper(+b.dataset.fpart),st.ans,'teacher',st.full)}
  if(b=c('[data-full]')){const k=+b.dataset.full;return test(paper(FULL[k-1][0]),'exam',{},0,k)}
- if(c('[data-fback]'))return fullResult(st.full,st.ans);if(c('[data-flast]'))return fullResult(st.full,store.get('fdraft'+st.full,{}));
+ if(c('[data-fback]'))return fullResult(st.full,st.ans);if(c('[data-flast]'))return fullResult(st.full,store.get(fk(st.full),{}));
  if(b=c('[data-mode]'))return test(paper(st.no),b.dataset.mode);
- if(c('[data-last]'))return result(paper(st.no),store.get('draft'+st.no,{}));
+ if(c('[data-last]'))return result(paper(st.no),store.get(dk(st.no),{}));
  if(c('[data-again]'))return go(back());if(c('[data-next]'))return go('#paper-'+nextIn(st.no).no);
  if(b=c('[data-tab]'))return result(paper(st.no),st.ans,b.dataset.tab,st.full);
  if(b=c('.hear,.hear2'))return hear(b);

@@ -1,9 +1,9 @@
 S.push({
 no:30, part:1, first:1, kind:"Form completion", icon:"form", topic:"A problem in a rented flat",
 narr:"nar", cast:{M:["bm_fable", "Agent"],W:["bf_isabella", "Helen"]}, rate:1.05,
-how:["Read the form from top to bottom. It is the same order as the talk.", "Guess the kind of word: a name, a number, a month, a thing in a room.", "Listen for “actually”, “no, sorry” and “but”. After these words the answer often changes.", "Check the limit. ONE WORD AND/OR A NUMBER means: write one word, or write one number."],
+how:["Read the form from top to bottom. It is the same order as the talk.", "Guess the kind of word: a name, a number, a month, a thing in a room.", "Listen for “actually”, “no, sorry” and “but”. After these words the answer often changes.", "Check the limit. ONE WORD AND/OR A NUMBER means: write one word, or write one number. A long phone number is one number too."],
 groups:[{type:"form",range:"1–10",say:"Complete the form.",limit:"ONE WORD AND/OR A NUMBER",title:"Parkway Homes: repair request",
- rows:[["Name","Helen {1}"],["Address","Flat {2}, Station Road"],["Moved in","last {3}"],["Main problem","water is coming through the kitchen {4}"],["First seen","on {5}"],["Second problem","the {6} on the bedroom window is broken"],["Damage to the tenant’s things","a {7}"],["Best time to visit","after {8} o’clock"],["Animals in the flat","a {9}"],["Contact the tenant by","{10}"]]}],
+ rows:[["Name","Helen {1}"],["Address","Flat {2}, Station Road"],["Moved in","last {3}"],["Main problem","water is coming through the kitchen {4}"],["First seen","on {5}"],["Second problem","the {6} on the bedroom window is broken"],["Damage to the tenant’s things","a {7}"],["Best time to visit","after {8} o’clock"],["Animals in the flat","a {9}"],["Send the tenant a text on","{10}"]]}],
 script:[
 ["N","Part one. You will hear a woman phoning a company about a problem in the flat that she rents. First, you have some time to look at questions one to five."],
 25,
@@ -42,8 +42,10 @@ script:[
 ["M","I'm sure he'll be delighted to hear it. And what's the best way to contact you? Shall we ring you when he's on his way?"],
 ["W","I'm not allowed to answer the phone at work. Could you send me an email?"],
 ["M","Our email's not working today, unfortunately. What about a text?"],
-["W","Yes, a text would be fine. I can read those in my break.",10],
-["M","Great. So that's all done. Somebody will be with you tomorrow afternoon."],
+["W","Yes, a text would be fine. I can read those in my break."],
+["M","And is your number the one that ends in double three?"],
+["W","No, that's my old phone. The new one's oh double seven double oh, nine double oh, six two eight.",10],
+["M","Six two eight. Great. So that's all done. Somebody will be with you tomorrow afternoon."],
 ["W","Thank you so much. You've been really helpful."],
 1.5,
 ["N","That is the end of part one. You now have two minutes to check your answers."]],
@@ -57,5 +59,5 @@ ans:{
 7:{a:["rug"],why:"“There was a rug on the floor, though, and that's completely ruined.” Ruined means so bad that you can't use it.",trap:"The books are fine. “They stayed dry.”",tip:"“Though” means “but”. The answer is often in the same sentence."},
 8:{a:["4", "four"],why:"“Any time after four would be fine.”",trap:"Two o'clock is when the man offers to come. Half past three is when she stops work.",tip:"Three times, one answer. Look at the word on the form: after."},
 9:{a:["rabbit"],why:"“I've got a rabbit.”",trap:"The man talks about a dog, but she says “I haven't got a dog”.",tip:"Double B in rabbit. One B loses the mark."},
-10:{a:["text"],why:"He says “What about a text?”, and she says “a text would be fine”.",trap:"She can't use the phone at work. She asks for an email, but it is not working today.",tip:"One person asks, and the other person says no and gives a new idea. Listen for the final yes."}}
+10:{a:["07700 900628"],why:"“The new one's oh double seven double oh, nine double oh, six two eight.”",trap:"The number that “ends in double three” is her old phone. Don't write 33.",tip:"“Double” means two times. Double seven is 77. Double oh is 00."}}
 });
